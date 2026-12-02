@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School Election</title>
+<style>
+:root{--blue:#3b66ff;--ink:#0d1424;--mut:#64708a;--line:#dfe5f1;--gray:#8c9ab3}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;min-height:100vh;transition:background .2s}
+body.dark{background:linear-gradient(#070b14,#0b1020);color:#eef2ff}
+body.light{background:#f6f8fc;color:var(--ink)}
+.wrap{max-width:980px;margin:0 auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lang{display:flex;gap:4px;margin-left:auto}
+.lang button{background:none;border:1px solid transparent;color:inherit;opacity:.6;padding:6px 10px;border-radius:8px;cursor:pointer;font-weight:600}
+.lang button.on{opacity:1;border-color:currentColor}
+.back{background:none;border:0;color:var(--blue);font-size:16px;cursor:pointer;padding:6px 0}
+h1{font-size:clamp(34px,7vw,64px);line-height:1.05;margin:48px 0 16px;letter-spacing:-.02em;font-weight:800}
+h2{font-size:28px;margin:12px 0 18px}
+p.lead{font-size:18px;max-width:560px;opacity:.8;line-height:1.55}
+hr{border:0;border-top:1px solid rgba(255,255,255,.14);margin:36px 0}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:14px 26px;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 0 28px rgba(59,102,255,.45);text-decoration:none;display:inline-block}
+.btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.sm{padding:8px 14px;font-size:14px;box-shadow:none}
+.btn.red{background:#d9334a;box-shadow:none}
+.link{color:inherit;opacity:.8;margin-left:18px;font-size:16px;background:none;border:0;cursor:pointer;text-decoration:underline}
+.org{display:flex;gap:14px;flex-wrap:wrap}
+.orgc{display:flex;gap:12px;align-items:center;background:#111a30;border:1px solid #1c2846;border-radius:14px;padding:14px 18px}
+.av{width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;flex:none;object-fit:cover}
+.orgc small{display:block;opacity:.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 6px 20px rgba(20,35,80,.06)}
+label.cand{cursor:pointer;display:block;transition:.15s}
+label.cand input{position:absolute;opacity:0}
+label.cand:has(input:checked){border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,102,255,.25)}
+label.cand:has(input:focus-visible){outline:2px solid var(--blue)}
+.ch{display:flex;gap:12px;align-items:center;margin-bottom:10px}.ch .av{width:56px;height:56px;font-size:20px}
+.ch b{font-size:18px}.ch span{color:var(--mut);font-size:14px}
+.prog{color:#3a4560;font-size:15px;line-height:1.5;margin:0}
+.bar{text-align:center;margin-top:24px}
+.chart{display:flex;gap:14px;align-items:flex-end;height:340px;padding:20px 8px 0;border-bottom:2px solid var(--line);overflow-x:auto}
+.col{flex:1;min-width:84px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;text-align:center}
+.col .pct{font-size:24px;font-weight:800}.col .cnt{font-size:13px;color:var(--mut);margin-bottom:6px}
+.col .b{width:100%;max-width:90px;background:#9aa6bd;border-radius:10px 10px 0 0;height:0;transition:height 1.1s cubic-bezier(.2,.8,.2,1)}
+.col.lead .b{background:var(--blue)}.col.lead .pct{color:var(--blue)}
+.names{display:flex;gap:14px;padding:10px 8px}.names div{flex:1;min-width:84px;text-align:center;font-weight:600;font-size:14px;word-break:break-word}
+.badge{display:inline-block;background:#e6ecff;color:var(--blue);border-radius:99px;padding:2px 9px;font-size:12px;font-weight:700;margin-top:4px}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 16px}
+select,input,textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+.tools select{width:auto}
+table{width:100%;border-collapse:collapse;margin-top:18px;background:#fff;border-radius:12px;overflow:hidden}
+td,th{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left}
+.msg{padding:12px 16px;border-radius:12px;background:#fff1f1;color:#a3202f;margin:14px 0}.msg.ok{background:#e9f8ee;color:#17693a}
+.form{display:grid;gap:10px;margin-bottom:20px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sw{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 18px}.sw>div{flex:1;min-width:230px}
+.sw label{font-size:14px;color:var(--mut);display:block;margin-bottom:4px}
+.adm li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+ul{list-style:none;padding:0;margin:0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="dark">
+<div class="wrap"><header><div id="back"></div><div class="lang" id="lang"></div></header><main id="app"></main></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+const I={
+ru:{title:"Выборы президента школы",lead:"Один голос — одно устройство. Выберите кандидата, который, по вашему мнению, лучше всех представит интересы школьников.",vote:"Перейти к голосованию",res:"Смотреть результаты",org:"Организаторы",orgr:"Школьный совет",orgd:"Разработка",back:"← Назад",choose:"Выберите кандидата",cast:"Отдать голос",pick:"Сначала выберите кандидата",none:"Кандидатов пока нет",closed:"Выборы закрыты",already:"С этого устройства голос уже учтён",hidden:"Результаты будут показаны после закрытия выборов",thanks:"Спасибо! Ваш голос учтён.",yours:"Ваш выбор",votes:"голосов",total:"Всего проголосовало",sort:"Сортировка",byvotes:"По голосам",byadd:"По порядку добавления",results:"Результаты",err:"Ошибка",admin:"Админ",email:"Email",pass:"Пароль",login:"Войти",logout:"Выйти",cands:"Кандидаты",name:"Имя",grade:"Класс / роль",prog:"Предвыборная программа",photo:"Ссылка на фото",upload:"или загрузить файл",add:"Добавить",save:"Сохранить",edit:"Изменить",hide:"Скрыть",show:"Показать",del:"Удалить",delq:"Удалить кандидата и его голоса?",status:"Статус выборов",open:"Открыты",close:"Закрыты",pub:"Показ результатов",always:"Всем сразу",after:"Только после закрытия",csv:"Export CSV",stats:"Статистика",cand:"Кандидат",pct:"Доля",saved:"Сохранено",hiddenc:"скрыт"},
+kk:{title:"Мектеп президентін сайлау",lead:"Бір дауыс — бір құрылғы. Мектеп оқушыларының мүддесін жақсы қорғайтын деп санайтын үміткерді таңдаңыз.",vote:"Дауыс беруге өту",res:"Нәтижелерді көру",org:"Ұйымдастырушылар",orgr:"Мектеп кеңесі",orgd:"Әзірлеуші",back:"← Артқа",choose:"Үміткерді таңдаңыз",cast:"Дауыс беру",pick:"Алдымен үміткерді таңдаңыз",none:"Әзірге үміткерлер жоқ",closed:"Сайлау жабық",already:"Бұл құрылғыдан дауыс бұрын берілген",hidden:"Нәтижелер сайлау жабылғаннан кейін көрсетіледі",thanks:"Рахмет! Дауысыңыз есепке алынды.",yours:"Сіздің таңдауыңыз",votes:"дауыс",total:"Барлығы дауыс берген",sort:"Сұрыптау",byvotes:"Дауыс бойынша",byadd:"Қосылу реті бойынша",results:"Нәтижелер",err:"Қате",admin:"Әкімші",email:"Email",pass:"Құпиясөз",login:"Кіру",logout:"Шығу",cands:"Үміткерлер",name:"Аты-жөні",grade:"Сынып / рөл",prog:"Сайлауалды бағдарлама",photo:"Фото сілтемесі",upload:"немесе файл жүктеу",add:"Қосу",save:"Сақтау",edit:"Өзгерту",hide:"Жасыру",show:"Көрсету",del:"Жою",delq:"Үміткер мен оның дауыстарын жою керек пе?",status:"Сайлау мәртебесі",open:"Ашық",close:"Жабық",pub:"Нәтижелерді көрсету",always:"Бірден барлығына",after:"Жабылғаннан кейін ғана",csv:"Export CSV",stats:"Статистика",cand:"Үміткер",pct:"Үлесі",saved:"Сақталды",hiddenc:"жасырын"},
+en:{title:"School President Election",lead:"One vote per device. Pick the candidate you believe will best represent the students of your school.",vote:"Go to voting",res:"View results",org:"Organizers",orgr:"Student council",orgd:"Development",back:"← Back",choose:"Choose a candidate",cast:"Cast vote",pick:"Choose a candidate first",none:"No candidates yet",closed:"The election is closed",already:"A vote from this device has already been counted",hidden:"Results will be shown after the election closes",thanks:"Thank you! Your vote has been counted.",yours:"Your choice",votes:"votes",total:"Total votes",sort:"Sort",byvotes:"By votes",byadd:"By order added",results:"Results",err:"Error",admin:"Admin",email:"Email",pass:"Password",login:"Sign in",logout:"Sign out",cands:"Candidates",name:"Name",grade:"Class / role",prog:"Platform",photo:"Photo URL",upload:"or upload a file",add:"Add",save:"Save",edit:"Edit",hide:"Hide",show:"Show",del:"Delete",delq:"Delete this candidate and their votes?",status:"Election status",open:"Open",close:"Closed",pub:"Show results",always:"To everyone right away",after:"Only after closing",csv:"Export CSV",stats:"Statistics",cand:"Candidate",pct:"Share",saved:"Saved",hiddenc:"hidden"}};
+let lang=localStorage.getItem("lang")||"ru";if(!I[lang])lang="ru";
+const t=k=>I[lang][k]||k;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ini=n=>String(n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+const avatar=c=>c.photo_url?`<img class="av" src="${esc(c.photo_url)}" alt="" style="width:56px;height:56px">`:`<div class="av">${esc(ini(c.name))}</div>`;
+const sb=supabase.createClient(APP_CONFIG.SUPABASE_URL,APP_CONFIG.SUPABASE_ANON_KEY);
+let timer=null,sortMode="votes";
+
+// ---- device identity ----
+const getCookie=k=>(document.cookie.match(new RegExp("(?:^|; )"+k+"=([^;]*)"))||[])[1];
+function deviceId(){let id=null;try{id=localStorage.getItem("device_id")}catch{}
+try{id=id||sessionStorage.getItem("device_id")}catch{}id=id||getCookie("device_id")||crypto.randomUUID();
+try{localStorage.setItem("device_id",id)}catch{}try{sessionStorage.setItem("device_id",id)}catch{}
+document.cookie=`device_id=${id}; max-age=63072000; path=/; SameSite=Lax; Secure`;return id}
+async function fingerprint(){let cv="";try{const c=document.createElement("canvas");c.width=200;c.height=40;const x=c.getContext("2d");
+x.textBaseline="top";x.font="16px Arial";x.fillStyle="#f60";x.fillRect(10,5,80,20);x.fillStyle="#069";x.fillText("School✓Vote Ққ Өө 123",4,10);cv=c.toDataURL()}catch{}
+const raw=[navigator.userAgent,navigator.language,Intl.DateTimeFormat().resolvedOptions().timeZone,screen.width+"x"+screen.height+"x"+screen.colorDepth,devicePixelRatio,navigator.hardwareConcurrency,cv].join("||");
+const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(raw));return[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("")}
+
+// ---- shell ----
+function shell(theme,back){document.body.className=theme;
+$("#lang").innerHTML=["ru","kk","en"].map(l=>`<button class="${l===lang?"on":""}" data-l="${l}">${l==="kk"?"ҚАЗ":l.toUpperCase()}</button>`).join("");
+$("#lang").onclick=e=>{const l=e.target.dataset.l;if(l){lang=l;localStorage.setItem("lang",l);route()}};
+$("#back").innerHTML=back?`<button class="back" onclick="location.hash='#/'">${t("back")}</button>`:"";
+document.documentElement.lang=lang==="kk"?"kk":lang}
+const go=h=>location.hash=h;
+function errText(e){const m=(e&&e.message)||"";for(const k of["already_voted","closed","hidden"])if(m.includes(k))return k==="already_voted"?t("already"):t(k);return t("err")+": "+m}
+
+// ---- views ----
+async function landing(){shell("dark");
+const {data:s}=await sb.from("election_settings").select("*").eq("id",1).maybeSingle();
+$("#app").innerHTML=`<h1>${esc(s?.title&&lang==="ru"?s.title:t("title"))}</h1><p class="lead">${t("lead")}</p>
+<p style="margin-top:28px"><button class="btn" onclick="go('#/vote')">${t("vote")}</button><button class="link" onclick="go('#/results')">${t("res")}</button></p>
+${s&&s.status==="closed"?`<p class="lead">${t("closed")}</p>`:""}<hr>
+<div class="org"><div class="orgc"><div class="av">ШС</div><div><b>${t("orgr")}</b><small>${t("org")}</small></div></div>
+<div class="orgc"><div class="av">IT</div><div><b>Dev team</b><small>${t("orgd")}</small></div></div></div>
+<p style="margin-top:30px"><button class="link" style="margin:0;font-size:13px" onclick="go('#/admin')">${t("admin")}</button></p>`}
+
+async function votePage(){shell("light",true);
+if(localStorage.getItem("voted"))return go("#/results");
+$("#app").innerHTML=`<h2>${t("choose")}</h2><div id="g"></div>`;
+const [{data:cs,error},{data:s}]=await Promise.all([sb.from("candidates").select("id,name,grade,program,photo_url,sort_order").order("sort_order"),sb.from("election_settings").select("status").eq("id",1).maybeSingle()]);
+if(error)return $("#g").innerHTML=`<div class="msg">${esc(error.message)}</div>`;
+if(s&&s.status!=="open")return $("#g").innerHTML=`<div class="msg">${t("closed")}</div>`;
+if(!cs.length)return $("#g").innerHTML=`<p>${t("none")}</p>`;
+$("#g").innerHTML=`<div class="grid">${cs.map(c=>`<label class="card cand"><input type="radio" name="c" value="${c.id}"><div class="ch">${avatar(c)}<div><b>${esc(c.name)}</b><br><span>${esc(c.grade)}</span></div></div><p class="prog">${esc(c.program)}</p></label>`).join("")}</div>
+<div id="m"></div><div class="bar"><button class="btn" id="cast">${t("cast")}</button></div>`;
+$("#cast").onclick=async()=>{const v=document.querySelector("input[name=c]:checked");const m=$("#m");
+if(!v){m.innerHTML=`<div class="msg">${t("pick")}</div>`;return}
+$("#cast").disabled=true;
+const {error:e}=await sb.rpc("cast_vote",{p_candidate_id:v.value,p_device_id:deviceId(),p_fingerprint:await fingerprint()});
+if(e){if((e.message||"").includes("already_voted"))localStorage.setItem("voted","1");m.innerHTML=`<div class="msg">${esc(errText(e))}</div>`;$("#cast").disabled=false;return}
+localStorage.setItem("voted",v.value);go("#/results?new=1")}}
+
+function chart(rows,mine,total){const arr=[...rows];if(sortMode==="votes")arr.sort((a,b)=>b.votes_count-a.votes_count||a.sort_order-b.sort_order);else arr.sort((a,b)=>a.sort_order-b.sort_order);
+const max=Math.max(1,...arr.map(r=>r.votes_count));const top=Math.max(...arr.map(r=>r.votes_count));
+const cols=arr.map(r=>{const p=total?r.votes_count/total*100:0;return`<div class="col ${r.votes_count===top&&top>0?"lead":""}"><div class="pct">${p.toFixed(1)}%</div><div class="cnt">${r.votes_count} ${t("votes")}</div><div class="b" data-h="${Math.max(r.votes_count/max*78,r.votes_count?2:1)}"></div></div>`}).join("");
+const names=arr.map(r=>`<div>${esc(r.name)}${r.id===mine?`<br><span class="badge">${t("yours")}</span>`:""}</div>`).join("");
+return{html:`<div class="chart">${cols}</div><div class="names">${names}</div>`,arr}}
+function grow(){requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".b[data-h]").forEach(b=>b.style.height=b.dataset.h+"%")))}
+const sortSel=()=>`<div class="tools"><label>${t("sort")}:</label><select id="sort"><option value="votes" ${sortMode==="votes"?"selected":""}>${t("byvotes")}</option><option value="added" ${sortMode==="added"?"selected":""}>${t("byadd")}</option></select></div>`;
+
+async function resultsPage(){shell("light",true);
+const fresh=/new=1/.test(location.hash);
+$("#app").innerHTML=`<h2>${t("results")}</h2>${fresh?`<div class="msg ok">${t("thanks")}</div>`:""}<div id="r"></div>`;
+let mine=null;const myId=localStorage.getItem("voted");if(myId&&myId.length>5)mine=myId;
+else if(myId){try{mine=(await sb.rpc("get_my_vote",{p_device_id:deviceId(),p_fingerprint:await fingerprint()})).data}catch{}}
+let first=true;
+const load=async()=>{const {data,error}=await sb.rpc("get_results");const box=$("#r");if(!box)return;
+if(error)return box.innerHTML=`<div class="msg">${esc(errText(error))}</div>`;
+const total=data.reduce((a,r)=>a+r.votes_count,0);const c=chart(data,mine,total);
+box.innerHTML=sortSel()+c.html+`<p><b>${t("total")}: ${total}</b></p>`;$("#sort").onchange=e=>{sortMode=e.target.value;first=true;load()};
+if(first){first=false;grow()}else document.querySelectorAll(".b[data-h]").forEach(b=>{b.style.transition="none";b.style.height=b.dataset.h+"%"})};
+await load();first=false;clearInterval(timer);timer=setInterval(load,5000)}
+
+async function adminPage(){shell("light",true);const {data:{session}}=await sb.auth.getSession();
+if(!session){$("#app").innerHTML=`<h2>${t("admin")}</h2><form class="form card" id="lf" style="max-width:380px"><input id="em" type="email" placeholder="${t("email")}" required autocomplete="username"><input id="pw" type="password" placeholder="${t("pass")}" required autocomplete="current-password"><button class="btn">${t("login")}</button><div id="m"></div></form>`;
+$("#lf").onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.signInWithPassword({email:$("#em").value,password:$("#pw").value});error?$("#m").innerHTML=`<div class="msg">${esc(error.message)}</div>`:route()};return}
+let editId=null;
+const render=async()=>{const [{data:cs},{data:s},{data:rs}]=await Promise.all([sb.from("candidates").select("*").order("sort_order"),sb.from("election_settings").select("*").eq("id",1).single(),sb.rpc("get_results")]);
+const rows=rs||[];const total=rows.reduce((a,r)=>a+r.votes_count,0);const c=chart(rows.filter(r=>r.active),null,total);const e=cs.find(x=>x.id===editId)||{};
+$("#app").innerHTML=`<div class="row" style="justify-content:space-between"><h2>${t("admin")}</h2><button class="btn sm sec" id="out">${t("logout")}</button></div>
+<div class="card"><h3>${t("status").split(" ")[0]===""?"":t("stats")}</h3><div class="sw"><div><label>${t("status")}</label><select id="st"><option value="open">${t("open")}</option><option value="closed">${t("close")}</option></select></div>
+<div><label>${t("pub")}</label><select id="sr"><option value="always">${t("always")}</option><option value="after_close">${t("after")}</option></select></div></div>
+${sortSel()}${c.html}<table><tr><th>${t("cand")}</th><th>${t("votes")}</th><th>${t("pct")}</th></tr>${c.arr.map(r=>`<tr><td>${esc(r.name)}${r.active?"":" ("+t("hiddenc")+")"}</td><td>${r.votes_count}</td><td>${total?(r.votes_count/total*100).toFixed(1):"0.0"}%</td></tr>`).join("")}<tr><th>${t("total")}</th><th>${total}</th><th>100%</th></tr></table>
+<p><button class="btn sm" id="csv">${t("csv")}</button></p></div>
+<div class="card" style="margin-top:18px"><h3>${t("cands")}</h3><form class="form" id="cf"><input id="n" placeholder="${t("name")}" required value="${esc(e.name)}"><input id="g" placeholder="${t("grade")}" value="${esc(e.grade)}"><textarea id="p" rows="3" placeholder="${t("prog")}">${esc(e.program)}</textarea><input id="u" placeholder="${t("photo")}" value="${esc(e.photo_url)}"><div class="row"><span>${t("upload")}</span><input id="f" type="file" accept="image/*" style="width:auto"></div><div class="row"><button class="btn sm">${editId?t("save"):t("add")}</button></div><div id="m"></div></form>
+<ul class="adm">${cs.map(x=>`<li><span>${esc(x.name)} <small>${esc(x.grade)}${x.active?"":" — "+t("hiddenc")}</small></span><span class="row"><button class="btn sm sec" data-a="e" data-i="${x.id}">${t("edit")}</button><button class="btn sm sec" data-a="t" data-i="${x.id}">${x.active?t("hide"):t("show")}</button><button class="btn sm red" data-a="d" data-i="${x.id}">${t("del")}</button></span></li>`).join("")}</ul></div>`;
+$("#st").value=s.status;$("#sr").value=s.show_results;grow();
+$("#out").onclick=async()=>{await sb.auth.signOut();route()};
+$("#sort").onchange=ev=>{sortMode=ev.target.value;render()};
+const sv=async()=>{await sb.from("election_settings").update({status:$("#st").value,show_results:$("#sr").value}).eq("id",1);render()};$("#st").onchange=sv;$("#sr").onchange=sv;
+$("#csv").onclick=()=>{const q=v=>`"${String(v).replace(/"/g,'""')}"`;const L=[[t("cand"),t("votes"),t("pct")].map(q).join(",")].concat(c.arr.map(r=>[r.name,r.votes_count,(total?r.votes_count/total*100:0).toFixed(1)+"%"].map(q).join(",")),[[t("total"),total,"100%"].map(q).join(",")]);
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+L.join("\n")],{type:"text/csv;charset=utf-8"}));a.download="election-results.csv";a.click()};
+$("#cf").onsubmit=async ev=>{ev.preventDefault();let url=$("#u").value.trim();const f=$("#f").files[0];
+if(f){const path=crypto.randomUUID()+"-"+f.name.replace(/[^\w.-]/g,"_");const {error}=await sb.storage.from("candidates").upload(path,f);if(error)return $("#m").innerHTML=`<div class="msg">${esc(error.message)}</div>`;url=sb.storage.from("candidates").getPublicUrl(path).data.publicUrl}
+const row={name:$("#n").value.trim(),grade:$("#g").value.trim(),program:$("#p").value.trim(),photo_url:url||null};
+const {error}=editId?await sb.from("candidates").update(row).eq("id",editId):await sb.from("candidates").insert(row);
+if(error)return $("#m").innerHTML=`<div class="msg">${esc(error.message)}</div>`;editId=null;render()};
+$("#app").querySelector(".adm").onclick=async ev=>{const b=ev.target.closest("button");if(!b)return;const id=b.dataset.i,x=cs.find(z=>z.id===id);
+if(b.dataset.a==="e"){editId=id;await render();scrollTo(0,document.body.scrollHeight)}
+if(b.dataset.a==="t"){await sb.from("candidates").update({active:!x.active}).eq("id",id);render()}
+if(b.dataset.a==="d"&&confirm(t("delq"))){await sb.from("candidates").delete().eq("id",id);render()}}};
+await render();clearInterval(timer);timer=setInterval(()=>{if(!document.activeElement||!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName))render()},8000)}
+
+function route(){clearInterval(timer);const h=(location.hash||"#/").split("?")[0];
+({"#/vote":votePage,"#/results":resultsPage,"#/admin":adminPage}[h]||landing)()}
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
